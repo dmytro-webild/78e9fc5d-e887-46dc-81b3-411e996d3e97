@@ -4,6 +4,7 @@ import { useCoverNext } from "@/components/kit/sectionNeighbour";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import NudgeFrame from "@/components/kit/NudgeFrame";
 import Media from "@/components/kit/Media";
+import FluidPanel from "@/components/kit/FluidPanel";
 
 type Cta = { text: string; href?: string };
 type Avatar = { imageSrc: string; imageAlt?: string };
@@ -128,7 +129,8 @@ const HeroCanvasName = ({
   return (
     <section ref={ref} aria-label={ariaLabel || "Hero section"} data-scene className={`${live ? "relative -mb-[100svh] h-[200svh]" : "relative h-svh"} ${className}`}>
       <div className="sticky top-0 h-svh overflow-hidden">
-        <motion.div style={{ scale: stageScale }} className="relative h-full w-full will-change-transform">
+        <FluidPanel followPointer={true} className="h-full w-full">
+          <motion.div style={{ scale: stageScale }} className="relative h-full w-full will-change-transform">
           <motion.p
             aria-hidden="true"
             {...rise(introDelay)}
@@ -248,6 +250,7 @@ const HeroCanvasName = ({
             )}
           </div>
         </motion.div>
+        </FluidPanel>
         {live && <motion.div aria-hidden="true" style={{ opacity: shade }} className="pointer-events-none absolute inset-0 z-[8] bg-black" />}
       </div>
     </section>
